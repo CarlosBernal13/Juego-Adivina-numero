@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego Adivina el Número</title>
+</head>
+<body>
+
+    <h1>🎯 Adivina el número</h1>
+
+    <p>{{ session.get('mensaje', '') }}</p>
+    <p>Intentos restantes: {{ session.get('intentos', '') }}</p>
+
+    {% if not session.get('terminado', False) %}
+        <form method="POST">
+            <input type="number" name="numero" min="1" max="10" required>
+            <button type="submit">Intentar</button>
+        </form>
+    {% else %}
+        <a href="/reiniciar">
+            <button>Jugar de nuevo</button>
+        </a>
+    {% endif %}
+
+</body>
+</html>
